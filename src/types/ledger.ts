@@ -30,3 +30,24 @@ export interface PersistedLedgerData {
 
 export type NewLedger = Pick<Ledger, 'name' | 'description' | 'color'>;
 export type NewGiftRecord = Omit<GiftRecord, 'id' | 'createdAt'>;
+
+// 云开发相关类型
+export interface User {
+  openid: string;
+  nickname?: string;
+  avatar?: string;
+}
+
+/** 数据存储模式：local=仅本机，cloud=云端同步 */
+export type CloudSyncMode = 'local' | 'cloud';
+
+export interface CloudDataPayload {
+  ledgers: Ledger[];
+  records: GiftRecord[];
+}
+
+export interface AuthSnapshot {
+  user: User | null;
+  mode: CloudSyncMode;
+  lastSyncAt: string | null;
+}

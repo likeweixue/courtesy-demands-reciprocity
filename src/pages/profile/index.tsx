@@ -14,7 +14,14 @@ const ProfilePage: React.FC = () => {
     loadData,
     setAnnualRate,
     clearData,
-    resetDemo
+    resetDemo,
+    user,
+    mode,
+    syncing,
+    lastSyncAt,
+    login,
+    logout,
+    pushCloud
   } = useLedgerStore();
 
   useDidShow(() => {
@@ -23,6 +30,15 @@ const ProfilePage: React.FC = () => {
 
   const peopleCount = new Set(records.map((record) => record.person)).size;
   const exampleValue = calculateCurrentValue(100, yearsAgoString(10), annualRate).currentValue;
+
+  const formatSyncTime = (iso: string): string => {
+    try {
+      const d = new Date(iso);
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    } catch {
+      return '';
+    }
+  };
 
   const exportData = async (): Promise<void> => {
     try {
@@ -66,11 +82,37 @@ const ProfilePage: React.FC = () => {
         <View className={styles.logoMark}><Text className={styles.logoSymbol}>↻</Text></View>
         <Text className={styles.appName}>有来有往账本</Text>
         <Text className={styles.appSlogan}>礼尚往来，心意有据可循</Text>
-        <View className={styles.localBadge}>
+        <View className={user ? styles.cloudBadge : styles.localBadge}>
           <View className={styles.statusDot} />
-          <Text>数据仅保存在本机</Text>
+          <Text>{mode === 'cloud' ? '数据已同步到微信云端' : '数据仅保存在本机'}</Text>
         </View>
       </View>
+
+      {!user ? (
+        <View className={styles.authCard}>
+          <View className={styles.authIcon}>☁</View>
+          <View className={styles.authContent}>
+            <Text className={styles.authTitle}>登录微信，云端同步防丢失</Text>
+            <Text className={styles.authDesc}>现在数据只在本机。清除缓存、换手机或重装后可能丢失，登录后自动备份到微信云端，多设备可查看。</Text>
+          </View>
+          <Button className={styles.loginButton} loading={syncing} onClick={login}>微信登录</Button>
+        </View>
+      ) : (
+        <View className={styles.authCard}>
+          <View className={styles.authIconOk}>✓</View>
+          <View className={styles.authContent}>
+            <Text className={styles.authTitle}>已登录 · 云端同步</Text>
+            <Text className={styles.authDesc}>
+              账号 {user.openid.slice(0, 4)}****{user.openid.slice(-4)}
+              {lastSyncAt ? ` · 上次同步 ${formatSyncTime(lastSyncAt)}` : ''}
+            </Text>
+          </View>
+          <View className={styles.authActions}>
+            <Button className={styles.secondaryButton} loading={syncing} onClick={pushCloud}>立即同步</Button>
+            <Button className={styles.logoutButton} onClick={logout}>退出</Button>
+          </View>
+        </View>
+      )}
 
       <View className={styles.statsCard}>
         <View className={styles.statItem}><Text className={styles.statValue}>{ledgers.length}</Text><Text className={styles.statLabel}>礼簿</Text></View>
@@ -119,10 +161,10 @@ const ProfilePage: React.FC = () => {
 
       <View className={styles.privacyNote}>
         <Text className={styles.privacyTitle}>关于数据安全</Text>
-        <Text className={styles.privacyText}>数据仅保存在当前设备，清除缓存、更换设备或重装后可能丢失，重要记录建议随时导出备份。</Text>
+        <Text className={styles.privacyText}>登录后数据保存在微信云开发数据库，按你的微信身份隔离，他人无法读取。未登录时仅保存在当前设备，清除缓存或更换设备可能丢失，重要记录可导出备份。</Text>
       </View>
 
-      <Text className={styles.version}>有来有往账本 · v1.0.0</Text>
+      <Text className={styles.version}>有来有往账本 · v1.1.0</Text>
     </View>
   );
 };
