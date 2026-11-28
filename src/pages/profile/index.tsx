@@ -1,10 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Button, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import { useLedgerStore } from '@/store/ledger';
 import { formatMoney, yearsAgoString } from '@/utils/format';
 import { calculateCurrentValue } from '@/utils/inflation';
+import { exportRecordsToExcel } from '@/utils/excel';
 import styles from './index.module.scss';
+
+const APP_VERSION = 'v1.2.0';
+const REPO_URL = 'https://github.com/likeweixue/courtesy-demands-reciprocity';
 
 const ProfilePage: React.FC = () => {
   const {
@@ -23,6 +27,8 @@ const ProfilePage: React.FC = () => {
     logout,
     pushCloud
   } = useLedgerStore();
+
+  const [showAbout, setShowAbout] = useState(false);
 
   useDidShow(() => {
     loadData();
@@ -73,6 +79,20 @@ const ProfilePage: React.FC = () => {
     if (result.confirm) {
       resetDemo();
       Taro.showToast({ title: '已恢复示例', icon: 'success' });
+    }
+  };
+
+  const downloadExcel = (): void => {
+    exportRecordsToExcel(ledgers, records);
+  };
+
+  const copyRepoUrl = async (): Promise<void> => {
+    try {
+      await Taro.setClipboardData({ data: REPO_URL });
+      Taro.showToast({ title: '开源地址已复制', icon: 'success' });
+    } catch (error) {
+      console.error('[Profile] 复制地址失败', error);
+      Taro.showToast({ title: '复制失败，请手动记录', icon: 'none' });
     }
   };
 
@@ -145,6 +165,10 @@ const ProfilePage: React.FC = () => {
 
       <Text className={styles.sectionTitle}>数据管理</Text>
       <View className={styles.settingsCard}>
+        <Button className={styles.settingRow} onClick={downloadExcel}>
+          <View className={styles.settingText}><Text className={styles.settingTitle}>下载 Excel 表格</Text><Text className={styles.settingDescription}>把全部往来记录导出为表格，可用 Excel / WPS 打开</Text></View>
+          <Text className={styles.chevron}>›</Text>
+        </Button>
         <Button className={styles.settingRow} onClick={exportData}>
           <View className={styles.settingText}><Text className={styles.settingTitle}>导出数据备份</Text><Text className={styles.settingDescription}>复制 JSON 数据，可粘贴到备忘录保存</Text></View>
           <Text className={styles.chevron}>›</Text>
@@ -164,7 +188,33 @@ const ProfilePage: React.FC = () => {
         <Text className={styles.privacyText}>登录后数据保存在微信云开发数据库，按你的微信身份隔离，他人无法读取。未登录时仅保存在当前设备，清除缓存或更换设备可能丢失，重要记录可导出备份。</Text>
       </View>
 
-      <Text className={styles.version}>有来有往账本 · v1.1.0</Text>
+      <Text className={styles.version} onClick={() => setShowAbout(true)}>有来有往账本 · {APP_VERSION}</Text>
+
+      {showAbout && (
+        <View className={styles.aboutMask} onClick={() => setShowAbout(false)}>
+          <View className={styles.aboutCard} onClick={(e) => e.stopPropagation()}>
+            <View className={styles.aboutLogo}><Text className={styles.aboutLogoSymbol}>↻</Text></View>
+            <Text className={styles.aboutName}>有来有往账本</Text>
+            <Text className={styles.aboutSlogan}>礼尚往来，心意有据可循</Text>
+            <View className={styles.aboutDivider} />
+            <View className={styles.aboutRow}>
+              <Text className={styles.aboutLabel}>版本</Text>
+              <Text className={styles.aboutValue}>{APP_VERSION}</Text>
+            </View>
+            <View className={styles.aboutRow}>
+              <Text className={styles.aboutLabel}>开发者</Text>
+              <Text className={styles.aboutValue}>Trae AI · 麻昌生</Text>
+            </View>
+            <View className={styles.aboutRow}>
+              <Text className={styles.aboutLabel}>开源地址</Text>
+              <Text className={styles.aboutLink} onClick={copyRepoUrl}>{REPO_URL}</Text>
+            </View>
+            <View className={styles.aboutDivider} />
+            <Text className={styles.aboutHint}>点击开源地址可复制链接</Text>
+            <Button className={styles.aboutClose} onClick={() => setShowAbout(false)}>知道了</Button>
+          </View>
+        </View>
+      )}
     </View>
   );
 };
