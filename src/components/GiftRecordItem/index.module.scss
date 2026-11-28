@@ -1,0 +1,150 @@
+@use '@/styles/variables.scss' as *;
+
+.recordCard {
+  width: 100%;
+  padding: $spacing-md;
+  margin-bottom: $spacing-sm;
+  background: $color-bg-card;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: 0 1rpx 2rpx rgba(31, 41, 51, 0.03);
+  transition: opacity $transition-fast;
+
+  &:active {
+    opacity: 0.76;
+  }
+}
+
+.recordTop,
+.eventWrap,
+.personRow,
+.metaRow,
+.inflationHint {
+  display: flex;
+  align-items: center;
+}
+
+.recordTop {
+  justify-content: space-between;
+  gap: $spacing-sm;
+}
+
+.eventWrap {
+  flex: 1;
+  min-width: 0;
+  gap: $spacing-xs;
+}
+
+.directionBadge {
+  flex-shrink: 0;
+  min-width: 64rpx;
+  padding: 4rpx 10rpx;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.received {
+  color: $color-success;
+  background: $color-success-soft;
+}
+
+.given {
+  color: $color-text-secondary;
+  background: $color-bg-hover;
+}
+
+.eventName {
+  min-width: 0;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  @include text-ellipsis;
+}
+
+.amount {
+  flex-shrink: 0;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+}
+
+.amountReceived {
+  color: $color-success;
+}
+
+.amountGiven {
+  color: $color-text-primary;
+}
+
+.personRow {
+  margin-top: $spacing-sm;
+  gap: $spacing-xs;
+}
+
+.personName {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  @include text-ellipsis;
+}
+
+.relation {
+  padding: 2rpx 10rpx;
+  color: $color-text-tertiary;
+  background: $color-bg-page;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+  white-space: nowrap;
+}
+
+.metaRow {
+  justify-content: space-between;
+  margin-top: $spacing-xs;
+}
+
+.metaText {
+  flex: 1;
+  min-width: 0;
+  color: $color-text-tertiary;
+  font-size: $font-size-sm;
+  @include text-ellipsis;
+}
+
+.chevron {
+  margin-left: $spacing-sm;
+  color: $color-text-tertiary;
+  font-size: 36rpx;
+  line-height: 1;
+}
+
+.inflationHint {
+  align-items: flex-start;
+  gap: $spacing-xs;
+  margin-top: $spacing-sm;
+  padding: 12rpx $spacing-sm;
+  background: $color-primary-soft;
+  border-radius: $radius-sm;
+}
+
+.infoIcon {
+  flex-shrink: 0;
+  width: 26rpx;
+  height: 26rpx;
+  margin-top: 2rpx;
+  color: $color-text-white;
+  background: $color-primary;
+  border-radius: $radius-round;
+  font-size: 18rpx;
+  line-height: 26rpx;
+  text-align: center;
+  font-weight: $font-weight-semibold;
+}
+
+.inflationText {
+  flex: 1;
+  color: $color-primary-dark;
+  font-size: $font-size-xs;
+  line-height: $line-height-normal;
+}

@@ -1,0 +1,334 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: $spacing-lg $page-padding 176rpx;
+}
+
+.personCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $spacing-lg;
+  background: $color-bg-card;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-md;
+}
+
+.avatar {
+  width: 104rpx;
+  height: 104rpx;
+  margin-bottom: $spacing-sm;
+  color: $color-primary;
+  background: $color-primary-soft;
+  border: 1rpx solid #c7dcfa;
+  border-radius: $radius-round;
+  @include flex-center;
+}
+
+.avatarText {
+  font-size: 44rpx;
+  font-weight: $font-weight-semibold;
+}
+
+.personName {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+}
+
+.relation {
+  margin-top: 4rpx;
+  color: $color-text-tertiary;
+  font-size: $font-size-sm;
+}
+
+.personStats {
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  margin-top: $spacing-lg;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid $color-divider;
+}
+
+.personStat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.statLabel {
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+}
+
+.statDivider {
+  width: 1rpx;
+  background: $color-divider;
+}
+
+.receivedValue,
+.givenValue {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+}
+
+.receivedValue {
+  color: $color-success;
+}
+
+.referenceCard {
+  margin-top: $spacing-sm;
+  padding: $spacing-md;
+  background: $color-primary-soft;
+  border: 1rpx solid #c7dcfa;
+  border-radius: $radius-md;
+}
+
+.referenceHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-sm;
+}
+
+.referenceTitle {
+  color: $color-primary-dark;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+}
+
+.referenceBadge {
+  padding: 4rpx 10rpx;
+  color: $color-primary;
+  background: $color-bg-card;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+  white-space: nowrap;
+}
+
+.referenceText {
+  display: block;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  line-height: $line-height-loose;
+}
+
+.referenceAmount {
+  color: $color-primary-dark;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+}
+
+.referenceNote {
+  display: block;
+  margin-top: $spacing-xs;
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+  line-height: $line-height-normal;
+}
+
+.timelineHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: $spacing-xl 0 $spacing-md;
+}
+
+.timelineTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+}
+
+.timelineSubtitle {
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+}
+
+.timelineItem {
+  display: flex;
+  align-items: stretch;
+}
+
+.dateColumn {
+  flex-shrink: 0;
+  width: 88rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-top: $spacing-md;
+}
+
+.dateMonth {
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+}
+
+.dateYear {
+  margin-top: 2rpx;
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+}
+
+.railColumn {
+  position: relative;
+  flex-shrink: 0;
+  width: 48rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timelineDot {
+  z-index: 1;
+  flex-shrink: 0;
+  width: 18rpx;
+  height: 18rpx;
+  margin-top: 34rpx;
+  background: $color-bg-card;
+  border: 4rpx solid;
+  border-radius: $radius-round;
+}
+
+.receivedDot {
+  border-color: $color-success;
+}
+
+.givenDot {
+  border-color: $color-primary;
+}
+
+.timelineLine {
+  flex: 1;
+  width: 2rpx;
+  min-height: 80rpx;
+  margin-top: -2rpx;
+  background: $color-border;
+}
+
+.timelineCard {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: $spacing-md;
+  padding: $spacing-md;
+  background: $color-bg-card;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-md;
+}
+
+.recordHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-xs;
+}
+
+.directionBadge {
+  padding: 4rpx 10rpx;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+  white-space: nowrap;
+}
+
+.receivedBadge {
+  color: $color-success;
+  background: $color-success-soft;
+}
+
+.givenBadge {
+  color: $color-primary;
+  background: $color-primary-soft;
+}
+
+.recordAmount {
+  flex-shrink: 0;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+}
+
+.receivedAmount {
+  color: $color-success;
+}
+
+.eventName {
+  display: block;
+  margin-top: $spacing-sm;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+}
+
+.recordMeta {
+  display: block;
+  margin-top: 4rpx;
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+}
+
+.recordNote {
+  display: block;
+  margin-top: $spacing-sm;
+  padding-top: $spacing-sm;
+  color: $color-text-secondary;
+  border-top: 1rpx solid $color-divider;
+  font-size: $font-size-xs;
+  line-height: $line-height-loose;
+}
+
+.inflationHint {
+  margin-top: $spacing-sm;
+  padding: 10rpx 12rpx;
+  background: $color-primary-soft;
+  border-radius: $radius-xs;
+}
+
+.inflationText {
+  color: $color-primary-dark;
+  font-size: $font-size-xs;
+}
+
+.emptyCard {
+  padding: $spacing-xl;
+  background: $color-bg-card;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-md;
+  text-align: center;
+}
+
+.emptyText {
+  color: $color-text-tertiary;
+  font-size: $font-size-sm;
+}
+
+.bottomBar {
+  position: fixed;
+  z-index: 10;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: $spacing-sm $page-padding calc(#{$spacing-sm} + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1rpx solid $color-border;
+}
+
+.addButton {
+  @include button-reset;
+  width: 100%;
+  height: $button-height-lg;
+  color: $color-text-white;
+  background: $color-primary;
+  border: 1rpx solid $color-primary;
+  border-radius: $radius-sm;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+
+  &:active {
+    background: $color-primary-dark;
+  }
+}

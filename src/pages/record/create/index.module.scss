@@ -1,0 +1,263 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: $spacing-lg $page-padding 64rpx;
+}
+
+.directionSwitch {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+}
+
+.directionItem {
+  flex: 1;
+  min-width: 0;
+  min-height: 112rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  color: $color-text-secondary;
+  background: $color-bg-card;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-md;
+
+  &:active {
+    background: $color-bg-hover;
+  }
+}
+
+.receivedActive {
+  color: $color-success;
+  background: $color-success-soft;
+  border-color: $color-success;
+}
+
+.givenActive {
+  color: $color-primary;
+  background: $color-primary-soft;
+  border-color: $color-primary;
+}
+
+.directionTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+}
+
+.directionDescription {
+  font-size: $font-size-xs;
+  opacity: 0.8;
+}
+
+.amountCard,
+.formCard,
+.noteCard,
+.noLedgerCard {
+  background: $color-bg-card;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-md;
+}
+
+.amountCard {
+  padding: $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.amountLabel {
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.amountInputRow {
+  display: flex;
+  align-items: center;
+  margin-top: $spacing-xs;
+}
+
+.currency {
+  margin-right: $spacing-sm;
+  color: $color-text-primary;
+  font-size: 48rpx;
+  font-weight: $font-weight-medium;
+}
+
+.amountInput {
+  flex: 1;
+  min-width: 0;
+  height: 88rpx;
+  color: $color-text-primary;
+  font-size: 56rpx;
+  font-weight: $font-weight-semibold;
+}
+
+.amountPlaceholder {
+  color: $color-text-disabled;
+  font-weight: $font-weight-normal;
+}
+
+.inflationCard {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+  padding: $spacing-md;
+  background: $color-primary-soft;
+  border: 1rpx solid #c7dcfa;
+  border-radius: $radius-md;
+}
+
+.infoIcon {
+  flex-shrink: 0;
+  width: 32rpx;
+  height: 32rpx;
+  color: $color-text-white;
+  background: $color-primary;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  line-height: 32rpx;
+  text-align: center;
+}
+
+.inflationContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.inflationTitle {
+  color: $color-primary-dark;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+}
+
+.inflationText {
+  color: $color-text-secondary;
+  font-size: $font-size-xs;
+  line-height: $line-height-loose;
+}
+
+.currentValue {
+  color: $color-primary-dark;
+  font-weight: $font-weight-semibold;
+}
+
+.formCard {
+  padding: 0 $spacing-md;
+}
+
+.field,
+.fieldLast {
+  padding: $spacing-md 0;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.fieldLast {
+  padding: $spacing-md 0;
+  border-bottom: none;
+}
+
+.label {
+  display: block;
+  margin-bottom: $spacing-xs;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.required {
+  color: $color-error;
+}
+
+.input {
+  width: 100%;
+  height: 64rpx;
+  color: $color-text-primary;
+  font-size: $font-size-md;
+}
+
+.placeholder {
+  color: $color-text-tertiary;
+}
+
+.pickerValue {
+  min-height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: $color-text-primary;
+  font-size: $font-size-md;
+}
+
+.pickerArrow {
+  color: $color-text-tertiary;
+  font-size: $font-size-lg;
+}
+
+.noteCard {
+  position: relative;
+  margin-top: $spacing-md;
+  padding: $spacing-md;
+}
+
+.textarea {
+  width: 100%;
+  height: 144rpx;
+  color: $color-text-primary;
+  font-size: $font-size-md;
+  line-height: $line-height-normal;
+}
+
+.noteCount {
+  display: block;
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+  text-align: right;
+}
+
+.submitButton {
+  @include button-reset;
+  width: 100%;
+  height: $button-height-lg;
+  margin-top: $spacing-xl;
+  color: $color-text-white;
+  background: $color-primary;
+  border: 1rpx solid $color-primary;
+  border-radius: $radius-sm;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+
+  &:active {
+    background: $color-primary-dark;
+    transform: scale(0.99);
+  }
+}
+
+.footerTip {
+  display: block;
+  margin-top: $spacing-md;
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+  text-align: center;
+}
+
+.noLedgerCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $spacing-xl $spacing-lg;
+  text-align: center;
+}
+
+.noLedgerTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+}
+
+.noLedgerText {
+  margin-top: $spacing-sm;
+  color: $color-text-tertiary;
+  font-size: $font-size-sm;
+}

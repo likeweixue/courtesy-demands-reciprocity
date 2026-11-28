@@ -1,0 +1,410 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: $spacing-md $page-padding 64rpx;
+  background: $color-bg-page;
+}
+
+.topBar,
+.brand,
+.summaryHeader,
+.sectionHeader,
+.ledgerTop,
+.ledgerIdentity,
+.latestRow,
+.insightCard {
+  display: flex;
+  align-items: center;
+}
+
+.topBar,
+.summaryHeader,
+.sectionHeader,
+.ledgerTop,
+.latestRow {
+  justify-content: space-between;
+}
+
+.brand {
+  gap: $spacing-sm;
+}
+
+.logoMark {
+  width: 56rpx;
+  height: 56rpx;
+  background: $color-primary;
+  border-radius: $radius-sm;
+  @include flex-center;
+}
+
+.logoSymbol {
+  color: $color-text-white;
+  font-size: 42rpx;
+  line-height: 1;
+}
+
+.brandName {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 1rpx;
+}
+
+.primaryButton,
+.emptyButton {
+  @include button-reset;
+  min-width: 144rpx;
+  height: $button-height-sm;
+  padding: 0 $spacing-md;
+  color: $color-text-white;
+  background: $color-primary;
+  border: 1rpx solid $color-primary;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+
+  &:active {
+    background: $color-primary-dark;
+    opacity: 0.9;
+  }
+}
+
+.pageHeading {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  margin: $spacing-xl 0 $spacing-md;
+}
+
+.pageTitle {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+}
+
+.pageSubtitle {
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.summaryCard,
+.insightCard,
+.ledgerCard,
+.emptyCard {
+  width: 100%;
+  background: $color-bg-card;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: 0 1rpx 2rpx rgba(31, 41, 51, 0.03);
+}
+
+.summaryCard {
+  padding: $spacing-lg;
+}
+
+.summaryLabel {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+}
+
+.summaryCount {
+  color: $color-text-tertiary;
+  font-size: $font-size-sm;
+}
+
+.summaryStats {
+  display: flex;
+  align-items: stretch;
+  margin-top: $spacing-lg;
+}
+
+.summaryStat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.statDivider {
+  width: 1rpx;
+  margin: 0 $spacing-lg;
+  background: $color-divider;
+}
+
+.statLabel,
+.ledgerStatLabel {
+  color: $color-text-tertiary;
+  font-size: $font-size-sm;
+}
+
+.receivedValue,
+.givenValue {
+  font-size: 40rpx;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+}
+
+.receivedValue {
+  color: $color-success;
+}
+
+.givenValue {
+  color: $color-text-primary;
+}
+
+.insightCard {
+  align-items: flex-start;
+  gap: $spacing-sm;
+  margin-top: $spacing-sm;
+  padding: $spacing-md;
+  background: $color-primary-soft;
+  border-color: #c7dcfa;
+}
+
+.insightIcon {
+  flex-shrink: 0;
+  width: 32rpx;
+  height: 32rpx;
+  color: $color-text-white;
+  background: $color-primary;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  line-height: 32rpx;
+  text-align: center;
+}
+
+.insightContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.insightTitle {
+  color: $color-primary-dark;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+}
+
+.insightText {
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  line-height: $line-height-loose;
+}
+
+.insightLink {
+  align-self: flex-start;
+  min-height: 48rpx;
+  color: $color-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.sectionHeader {
+  margin: $spacing-xl 0 $spacing-sm;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+}
+
+.sectionAction {
+  min-height: 56rpx;
+  padding: 12rpx 0 12rpx $spacing-sm;
+  color: $color-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.ledgerCard {
+  padding: $spacing-md;
+  margin-bottom: $spacing-sm;
+
+  &:active {
+    background: $color-bg-hover;
+  }
+}
+
+.ledgerIdentity {
+  flex: 1;
+  min-width: 0;
+  gap: $spacing-sm;
+}
+
+.ledgerIcon {
+  flex-shrink: 0;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: $radius-sm;
+  @include flex-center;
+}
+
+.ledgerIconText {
+  color: $color-text-white;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+}
+
+.ledgerNameWrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.ledgerName {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  @include text-ellipsis;
+}
+
+.ledgerDescription {
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+  @include text-ellipsis;
+}
+
+.chevron {
+  color: $color-text-tertiary;
+  font-size: 40rpx;
+}
+
+.ledgerStats {
+  display: flex;
+  margin-top: $spacing-md;
+  padding: $spacing-sm 0;
+  border-top: 1rpx solid $color-divider;
+}
+
+.ledgerStat,
+.ledgerStatRight {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.ledgerStatRight {
+  align-items: flex-end;
+}
+
+.ledgerReceived,
+.ledgerGiven,
+.ledgerCount {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+}
+
+.ledgerReceived {
+  color: $color-success;
+}
+
+.latestRow {
+  gap: $spacing-sm;
+  padding-top: $spacing-sm;
+  border-top: 1rpx solid $color-divider;
+}
+
+.latestText {
+  flex: 1;
+  min-width: 0;
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+  @include text-ellipsis;
+}
+
+.latestAction {
+  color: $color-primary;
+  font-size: $font-size-xs;
+  white-space: nowrap;
+}
+
+.createCard {
+  min-height: 104rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-xs;
+  color: $color-primary;
+  background: transparent;
+  border: 2rpx dashed $color-border;
+  border-radius: $radius-md;
+
+  &:active {
+    background: $color-primary-soft;
+  }
+}
+
+.createPlus {
+  font-size: $font-size-lg;
+}
+
+.createText {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.emptyCard {
+  align-items: center;
+  padding: $spacing-xl $spacing-lg;
+  margin-bottom: $spacing-sm;
+  text-align: center;
+}
+
+.emptyTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+}
+
+.emptyText {
+  margin: $spacing-sm 0 $spacing-md;
+  color: $color-text-tertiary;
+  font-size: $font-size-sm;
+}
+
+.footerNote {
+  display: block;
+  margin-top: $spacing-lg;
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+  text-align: center;
+}
+
+.syncBanner {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  background: $color-primary-soft;
+  border: 1rpx solid #c7dcfa;
+  border-radius: $radius-sm;
+
+  &:active {
+    background: #dceaff;
+  }
+}
+
+.syncBannerIcon {
+  flex-shrink: 0;
+  color: $color-primary;
+  font-size: 36rpx;
+}
+
+.syncBannerText {
+  flex: 1;
+  min-width: 0;
+  color: $color-text-secondary;
+  font-size: $font-size-xs;
+  @include text-ellipsis;
+}
+
+.syncBannerArrow {
+  flex-shrink: 0;
+  color: $color-primary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+}

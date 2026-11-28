@@ -1,0 +1,130 @@
+import React from 'react';
+import { Button, Text, View } from '@tarojs/components';
+import Taro, { useDidShow } from '@tarojs/taro';
+import { useLedgerStore } from '@/store/ledger';
+import { formatMoney, yearsAgoString } from '@/utils/format';
+import { calculateCurrentValue } from '@/utils/inflation';
+import styles from './index.module.scss';
+
+const ProfilePage: React.FC = () => {
+  const {
+    ledgers,
+    records,
+    annualRate,
+    loadData,
+    setAnnualRate,
+    clearData,
+    resetDemo
+  } = useLedgerStore();
+
+  useDidShow(() => {
+    loadData();
+  });
+
+  const peopleCount = new Set(records.map((record) => record.person)).size;
+  const exampleValue = calculateCurrentValue(100, yearsAgoString(10), annualRate).currentValue;
+
+  const exportData = async (): Promise<void> => {
+    try {
+      const data = JSON.stringify({ app: '有来有往账本', exportedAt: new Date().toISOString(), annualRate, ledgers, records }, null, 2);
+      await Taro.setClipboardData({ data });
+      Taro.showToast({ title: '备份已复制', icon: 'success' });
+    } catch (error) {
+      console.error('[Profile] 导出数据失败', error);
+      Taro.showToast({ title: '导出失败，请重试', icon: 'none' });
+    }
+  };
+
+  const confirmClear = async (): Promise<void> => {
+    const result = await Taro.showModal({
+      title: '清空全部数据？',
+      content: '将删除所有礼簿和往来记录，此操作无法撤销。建议先导出备份。',
+      confirmText: '确认清空',
+      confirmColor: '#b42318'
+    });
+    if (result.confirm) {
+      clearData();
+      Taro.showToast({ title: '已清空', icon: 'success' });
+    }
+  };
+
+  const confirmReset = async (): Promise<void> => {
+    const result = await Taro.showModal({
+      title: '恢复示例数据？',
+      content: '当前数据会被示例礼簿和记录替换，建议先导出备份。',
+      confirmText: '恢复示例'
+    });
+    if (result.confirm) {
+      resetDemo();
+      Taro.showToast({ title: '已恢复示例', icon: 'success' });
+    }
+  };
+
+  return (
+    <View className={styles.page}>
+      <View className={styles.brandCard}>
+        <View className={styles.logoMark}><Text className={styles.logoSymbol}>↻</Text></View>
+        <Text className={styles.appName}>有来有往账本</Text>
+        <Text className={styles.appSlogan}>礼尚往来，心意有据可循</Text>
+        <View className={styles.localBadge}>
+          <View className={styles.statusDot} />
+          <Text>数据仅保存在本机</Text>
+        </View>
+      </View>
+
+      <View className={styles.statsCard}>
+        <View className={styles.statItem}><Text className={styles.statValue}>{ledgers.length}</Text><Text className={styles.statLabel}>礼簿</Text></View>
+        <View className={styles.statDivider} />
+        <View className={styles.statItem}><Text className={styles.statValue}>{peopleCount}</Text><Text className={styles.statLabel}>亲友</Text></View>
+        <View className={styles.statDivider} />
+        <View className={styles.statItem}><Text className={styles.statValue}>{records.length}</Text><Text className={styles.statLabel}>往来记录</Text></View>
+      </View>
+
+      <Text className={styles.sectionTitle}>购买力折算</Text>
+      <View className={styles.rateCard}>
+        <View className={styles.cardHeading}>
+          <View className={styles.cardHeadingText}>
+            <Text className={styles.cardTitle}>年通胀率</Text>
+            <Text className={styles.cardSubtitle}>用于估算历史礼金在今天的参考价值</Text>
+          </View>
+          <Text className={styles.rateValue}>{annualRate.toFixed(1)}%</Text>
+        </View>
+        <View className={styles.rateControl}>
+          <Button className={styles.rateButton} disabled={annualRate <= 0} onClick={() => setAnnualRate(annualRate - 0.5)}>−</Button>
+          <View className={styles.rateTrack}><View className={styles.rateProgress} style={{ width: `${annualRate / 15 * 100}%` }} /></View>
+          <Button className={styles.rateButton} disabled={annualRate >= 15} onClick={() => setAnnualRate(annualRate + 0.5)}>＋</Button>
+        </View>
+        <View className={styles.exampleBox}>
+          <Text className={styles.exampleLabel}>举个例子</Text>
+          <Text className={styles.exampleText}>10 年前收到的 {formatMoney(100)}，按当前折算率约相当于今天的 <Text className={styles.exampleAmount}>{formatMoney(exampleValue)}</Text></Text>
+        </View>
+        <Text className={styles.formulaNote}>计算公式：历史金额 ×（1 + 年通胀率）^ 年数。结果仅供回礼时参考，并非必须按此金额回礼。</Text>
+      </View>
+
+      <Text className={styles.sectionTitle}>数据管理</Text>
+      <View className={styles.settingsCard}>
+        <Button className={styles.settingRow} onClick={exportData}>
+          <View className={styles.settingText}><Text className={styles.settingTitle}>导出数据备份</Text><Text className={styles.settingDescription}>复制 JSON 数据，可粘贴到备忘录保存</Text></View>
+          <Text className={styles.chevron}>›</Text>
+        </Button>
+        <Button className={styles.settingRow} onClick={confirmReset}>
+          <View className={styles.settingText}><Text className={styles.settingTitle}>恢复示例数据</Text><Text className={styles.settingDescription}>重新载入演示礼簿和往来记录</Text></View>
+          <Text className={styles.chevron}>›</Text>
+        </Button>
+        <Button className={styles.settingRowLast} onClick={confirmClear}>
+          <View className={styles.settingText}><Text className={styles.dangerTitle}>清空全部数据</Text><Text className={styles.settingDescription}>删除本机全部礼簿与记录</Text></View>
+          <Text className={styles.chevron}>›</Text>
+        </Button>
+      </View>
+
+      <View className={styles.privacyNote}>
+        <Text className={styles.privacyTitle}>关于数据安全</Text>
+        <Text className={styles.privacyText}>数据仅保存在当前设备，清除缓存、更换设备或重装后可能丢失，重要记录建议随时导出备份。</Text>
+      </View>
+
+      <Text className={styles.version}>有来有往账本 · v1.0.0</Text>
+    </View>
+  );
+};
+
+export default ProfilePage;

@@ -1,0 +1,425 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: $spacing-lg $page-padding 64rpx;
+}
+
+.brandCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $spacing-xl $spacing-lg;
+  background: $color-bg-card;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-md;
+}
+
+.logoMark {
+  width: 96rpx;
+  height: 96rpx;
+  margin-bottom: $spacing-md;
+  background: $color-primary;
+  border-radius: $radius-md;
+  @include flex-center;
+}
+
+.logoSymbol {
+  color: $color-text-white;
+  font-size: 72rpx;
+  line-height: 1;
+}
+
+.appName {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+}
+
+.appSlogan {
+  margin-top: $spacing-xs;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.localBadge {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  margin-top: $spacing-md;
+  padding: 8rpx $spacing-sm;
+  color: $color-success;
+  background: $color-success-soft;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+}
+
+.statusDot {
+  width: 12rpx;
+  height: 12rpx;
+  background: $color-success;
+  border-radius: $radius-round;
+}
+
+.statsCard {
+  display: flex;
+  align-items: center;
+  margin-top: $spacing-sm;
+  padding: $spacing-md 0;
+  background: $color-bg-card;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-md;
+}
+
+.statItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.statValue {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+}
+
+.statDivider {
+  width: 1rpx;
+  height: 56rpx;
+  background: $color-divider;
+}
+
+.sectionTitle {
+  display: block;
+  margin: $spacing-xl 0 $spacing-sm;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+}
+
+.rateCard,
+.settingsCard,
+.privacyNote {
+  background: $color-bg-card;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-md;
+}
+
+.rateCard {
+  padding: $spacing-md;
+}
+
+.cardHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-sm;
+}
+
+.cardHeadingText,
+.settingText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.cardTitle,
+.settingTitle,
+.dangerTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+}
+
+.cardSubtitle,
+.settingDescription {
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+  line-height: $line-height-normal;
+}
+
+.rateValue {
+  color: $color-primary;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+}
+
+.rateControl {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  margin: $spacing-lg 0;
+}
+
+.rateButton {
+  @include button-reset;
+  flex-shrink: 0;
+  width: 64rpx;
+  height: 64rpx;
+  color: $color-primary;
+  background: $color-primary-soft;
+  border: 1rpx solid #c7dcfa;
+  border-radius: $radius-sm;
+  font-size: $font-size-lg;
+
+  &:active {
+    background: #dceaff;
+  }
+
+  &[disabled] {
+    color: $color-text-disabled;
+    background: $color-bg-page;
+  }
+}
+
+.rateTrack {
+  flex: 1;
+  height: 8rpx;
+  overflow: hidden;
+  background: #e9edf2;
+  border-radius: $radius-round;
+}
+
+.rateProgress {
+  height: 100%;
+  background: $color-primary;
+  border-radius: $radius-round;
+  transition: width $transition-base;
+}
+
+.exampleBox {
+  padding: $spacing-sm;
+  background: $color-primary-soft;
+  border-radius: $radius-sm;
+}
+
+.exampleLabel {
+  display: block;
+  margin-bottom: 4rpx;
+  color: $color-primary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+}
+
+.exampleText {
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  line-height: $line-height-loose;
+}
+
+.exampleAmount {
+  color: $color-primary-dark;
+  font-weight: $font-weight-semibold;
+}
+
+.formulaNote {
+  display: block;
+  margin-top: $spacing-sm;
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+  line-height: $line-height-loose;
+}
+
+.settingsCard {
+  overflow: hidden;
+}
+
+.settingRow,
+.settingRowLast {
+  @include button-reset;
+  width: 100%;
+  min-height: 112rpx;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  color: $color-text-primary;
+  background: $color-bg-card;
+  border: none;
+  border-bottom: 1rpx solid $color-divider;
+  border-radius: 0;
+  text-align: left;
+
+  &:active {
+    background: $color-bg-hover;
+  }
+}
+
+.settingRowLast {
+  @include button-reset;
+  width: 100%;
+  min-height: 112rpx;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  color: $color-text-primary;
+  background: $color-bg-card;
+  border: none;
+  border-radius: 0;
+  text-align: left;
+
+  &:active {
+    background: $color-bg-hover;
+  }
+}
+
+.dangerTitle {
+  color: $color-error;
+}
+
+.chevron {
+  color: $color-text-tertiary;
+  font-size: 36rpx;
+}
+
+.privacyNote {
+  margin-top: $spacing-md;
+  padding: $spacing-md;
+}
+
+.privacyTitle {
+  display: block;
+  margin-bottom: $spacing-xs;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.privacyText {
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+  line-height: $line-height-loose;
+}
+
+.version {
+  display: block;
+  margin-top: $spacing-lg;
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+  text-align: center;
+}
+
+.cloudBadge {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  margin-top: $spacing-md;
+  padding: 8rpx $spacing-sm;
+  color: $color-success;
+  background: $color-success-soft;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+}
+
+.authCard {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-top: $spacing-sm;
+  padding: $spacing-md;
+  background: $color-bg-card;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-md;
+}
+
+.authIcon,
+.authIconOk {
+  flex-shrink: 0;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: $radius-md;
+  font-size: 40rpx;
+  @include flex-center;
+}
+
+.authIcon {
+  color: $color-primary;
+  background: $color-primary-soft;
+}
+
+.authIconOk {
+  color: $color-text-white;
+  background: $color-success;
+}
+
+.authContent {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.authTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+}
+
+.authDesc {
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+  line-height: $line-height-normal;
+}
+
+.loginButton {
+  @include button-reset;
+  flex-shrink: 0;
+  min-width: 148rpx;
+  height: $button-height-sm;
+  padding: 0 $spacing-md;
+  color: $color-text-white;
+  background: $color-primary;
+  border: 1rpx solid $color-primary;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+
+  &:active {
+    background: $color-primary-dark;
+  }
+}
+
+.authActions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.secondaryButton {
+  @include button-reset;
+  min-width: 120rpx;
+  height: $button-height-sm;
+  padding: 0 $spacing-sm;
+  color: $color-primary;
+  background: $color-primary-soft;
+  border: 1rpx solid #c7dcfa;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+
+  &:active {
+    background: #dceaff;
+  }
+}
+
+.logoutButton {
+  @include button-reset;
+  min-width: 96rpx;
+  height: $button-height-sm;
+  padding: 0 $spacing-sm;
+  color: $color-text-secondary;
+  background: $color-bg-page;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+
+  &:active {
+    background: $color-bg-hover;
+  }
+}

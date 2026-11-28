@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# Taro build output
+miniprogram/
+dist/
+.temp/
+
+# preview platform artifacts & local auth (contains mini program AppID)
+.pai/
+.auth/
+
+# cloud function dependencies (installed in cloud)
+cloudfunctions/*/node_modules/
+
+# weapp local private config
+project.private.config.json
+
+# misc
+.DS_Store
+*.log

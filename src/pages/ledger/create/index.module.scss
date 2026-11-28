@@ -1,0 +1,153 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: $spacing-lg $page-padding 64rpx;
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+}
+
+.introIcon {
+  flex-shrink: 0;
+  width: 96rpx;
+  height: 96rpx;
+  color: $color-text-white;
+  border-radius: $radius-md;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  transition: background $transition-base;
+  @include flex-center;
+}
+
+.introText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.introTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+}
+
+.introDescription {
+  color: $color-text-tertiary;
+  font-size: $font-size-sm;
+  line-height: $line-height-normal;
+}
+
+.formCard,
+.colorCard {
+  padding: 0 $spacing-md;
+  background: $color-bg-card;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-md;
+}
+
+.colorCard {
+  margin-top: $spacing-md;
+  padding-top: $spacing-md;
+  padding-bottom: $spacing-md;
+}
+
+.field,
+.fieldLast {
+  position: relative;
+  padding: $spacing-md 0;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.fieldLast {
+  padding: $spacing-md 0;
+  border-bottom: none;
+}
+
+.label {
+  display: block;
+  margin-bottom: $spacing-sm;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.required {
+  color: $color-error;
+}
+
+.input {
+  width: 100%;
+  height: 64rpx;
+  padding-right: 72rpx;
+  color: $color-text-primary;
+  font-size: $font-size-md;
+}
+
+.placeholder {
+  color: $color-text-tertiary;
+}
+
+.charCount {
+  position: absolute;
+  right: 0;
+  bottom: 42rpx;
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+}
+
+.colorList {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.colorOption {
+  width: 64rpx;
+  height: 64rpx;
+  border: 6rpx solid $color-bg-card;
+  border-radius: $radius-round;
+  outline: 2rpx solid transparent;
+  @include flex-center;
+}
+
+.selectedColor {
+  outline-color: $color-text-primary;
+}
+
+.colorCheck {
+  color: $color-text-white;
+  font-size: $font-size-md;
+  font-weight: $font-weight-bold;
+}
+
+.submitButton {
+  @include button-reset;
+  width: 100%;
+  height: $button-height-lg;
+  margin-top: $spacing-xl;
+  color: $color-text-white;
+  background: $color-primary;
+  border: 1rpx solid $color-primary;
+  border-radius: $radius-sm;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+
+  &:active {
+    background: $color-primary-dark;
+    transform: scale(0.99);
+  }
+}
+
+.footerTip {
+  display: block;
+  margin-top: $spacing-md;
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+  text-align: center;
+}
